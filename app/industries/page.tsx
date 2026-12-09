@@ -14,7 +14,6 @@ import {
   BatteryCharging,
   Stethoscope,
   Pickaxe,
-  Cpu,
   Plane,
   ArrowRight,
   ShieldCheck,
@@ -24,6 +23,7 @@ import {
   Flame,
   Truck,
   Droplet,
+  UtensilsCrossed,
 } from "lucide-react";
 
 export default function IndustriesPage() {
@@ -166,23 +166,23 @@ export default function IndustriesPage() {
       standards: ["IP54 Weather Protection", "Tool-Free Unpacking", "VCI Protected"],
     },
     {
-      id: "semiconductors",
-      name: "Semiconductors (Cleanroom, Silicon Wafers & Microchips)",
-      icon: Cpu,
-      tag: "Nanometer Precision Protection",
-      image: "/industry/semiconductor.png",
-      summary: "Electrostatic discharge (ESD) safe packaging, conductive polymers, and zero-vibration containers designed to safeguard silicon wafers and photolithography modules.",
+      id: "food-non-food",
+      name: "Food & Non-Food Industries (FMCG, Agriculture & Consumer Goods)",
+      icon: UtensilsCrossed,
+      tag: "Hygienic & Food-Safe",
+      image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop",
+      summary: "Food-grade hygienic wooden pallets, chemically clean export crates, and ISPM 15 certified packaging engineered to meet strict food safety regulations for Qatar's FMCG, supermarket, and agricultural supply chains.",
       challenges: [
-        "Static discharge capable of destroying microscopic semiconductor circuits",
-        "Sub-micron airborne dust particles causing wafer yield degradation",
-        "Extreme financial value per cubic meter demanding absolute transit safety",
+        "Strict food safety and hygiene compliance requirements (HACCP, FDA, Qatar MOPH standards)",
+        "Chemical contamination risk from treated timber in direct-contact food packaging",
+        "Cold-chain integrity and temperature-sensitive cargo protection during Qatari summer distribution",
       ],
       solutions: [
-        "Certified static-dissipative (ESD) cushioning and conductive corrugated sleeves",
-        "Hermetic nitrogen-purged shipping cases for cleanroom transfer",
-        "Pneumatic vibration-damping skids isolating high-frequency transport resonance",
+        "Untreated or heat-only ISPM 15 certified pallets with no chemical fumigation for food-safe compliance",
+        "Smooth-finish, splinter-free deckboards and block pallets complying with HACCP hygiene protocols",
+        "Ventilated crates and collars for fresh produce, cold-chain pallets with moisture-resistant coatings",
       ],
-      standards: ["ANSI/ESD S20.20", "Cleanroom Class 7/8", "Zero-Resonance Isolation"],
+      standards: ["HACCP Compliant", "ISPM 15 (HT Only)", "Food-Grade Hygienic"],
     },
   ];
 
@@ -266,9 +266,8 @@ export default function IndustriesPage() {
                 <div
                   key={ind.id}
                   id={ind.id}
-                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-8 sm:p-10 rounded-3xl bg-[#f8fafc] border border-gray-200 ${
-                    isEven ? "lg:flex-row-reverse" : ""
-                  }`}
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-8 sm:p-10 rounded-3xl bg-[#f8fafc] border border-gray-200 ${isEven ? "lg:flex-row-reverse" : ""
+                    }`}
                 >
                   {/* Image Column */}
                   <div className={`lg:col-span-5 ${isEven ? "lg:order-2" : "lg:order-1"}`}>

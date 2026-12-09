@@ -168,46 +168,6 @@ export default function AboutPage() {
         </section>
 
         {/* =========================================================================
-            PROVEN TRACK RECORD & STATS (From awmpack.com official about page)
-            ========================================================================= */}
-        <div className="bg-[#002b49] border-t border-b border-blue-900/60 text-white py-10">
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-              <div>
-                <p className="text-3xl sm:text-5xl font-black text-white tracking-tight">315+</p>
-                <div className="w-6 h-1 bg-[#0099e5] mx-auto my-1.5 rounded-full"></div>
-                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-bold">Happy Clients</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-5xl font-black text-white tracking-tight">346+</p>
-                <div className="w-6 h-1 bg-[#0099e5] mx-auto my-1.5 rounded-full"></div>
-                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-bold">Projects Done</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-5xl font-black text-white tracking-tight">15,000</p>
-                <div className="w-6 h-1 bg-[#0099e5] mx-auto my-1.5 rounded-full"></div>
-                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-bold">m² Manufacturing Facility</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-5xl font-black text-white tracking-tight">500K+</p>
-                <div className="w-6 h-1 bg-[#0099e5] mx-auto my-1.5 rounded-full"></div>
-                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-bold">Annual Pallet Capacity</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-5xl font-black text-white tracking-tight">100%</p>
-                <div className="w-6 h-1 bg-[#0099e5] mx-auto my-1.5 rounded-full"></div>
-                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-bold">ISPM 15 &amp; FSC® Compliant</p>
-              </div>
-              <div>
-                <p className="text-3xl sm:text-5xl font-black text-white tracking-tight">ICV</p>
-                <div className="w-6 h-1 bg-[#0099e5] mx-auto my-1.5 rounded-full"></div>
-                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-bold">Qatar In-Country Value</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
             COMPANY PROFILE, MISSION & VISION
             ========================================================================= */}
         <section className="py-20 bg-white border-b border-gray-100" id="profile">
@@ -257,14 +217,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        
-                {/* =========================================================================
+
+        {/* =========================================================================
             EXECUTIVE LEADERSHIP - A MESSAGE FROM OUR CEO & FOUNDER
             ========================================================================= */}
         <section className="py-20 lg:py-24 bg-gradient-to-b from-[#f8fafc] via-white to-[#f1f5f9] border-b border-gray-200" id="ceo-message">
           <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
             <div className="max-w-7xl mx-auto">
-              
+
               {/* Section Tag & Heading */}
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
                 <span className="inline-flex items-center space-x-2 bg-[#0099e5]/15 border border-[#0099e5]/30 text-[#0099e5] text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
@@ -282,14 +242,14 @@ export default function AboutPage() {
 
               {/* CEO Content Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                
+
                 {/* Left: Professional Photo of Mr. Antonio (Sticky on Desktop) */}
                 <div className="lg:col-span-5 flex justify-center lg:sticky lg:top-28">
                   <div className="relative w-full max-w-md">
                     {/* Glowing Decorative Backdrop */}
                     <div className="absolute -top-4 -left-4 w-32 h-32 bg-[#0099e5]/20 rounded-3xl blur-2xl pointer-events-none" />
                     <div className="absolute -bottom-4 -right-4 w-36 h-36 bg-emerald-500/20 rounded-3xl blur-2xl pointer-events-none" />
-                    
+
                     <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white bg-white group">
                       <div className="relative w-full aspect-[4/5] sm:h-[500px]">
                         <Image
@@ -301,7 +261,7 @@ export default function AboutPage() {
                           priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#001c33]/90 via-transparent to-transparent opacity-85 group-hover:opacity-70 transition-opacity" />
-                        
+
                         {/* Overlay Card on Photo Bottom */}
                         <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-0.5 rounded-full inline-block backdrop-blur-md">
@@ -345,7 +305,7 @@ export default function AboutPage() {
 
                 {/* Right: The Full Official Message */}
                 <div className="lg:col-span-7 space-y-6">
-                  
+
                   {/* Lead Welcome Heading & Quote */}
                   <div className="space-y-3">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#0099e5] block">
@@ -412,20 +372,11 @@ export default function AboutPage() {
                   </div>
 
                   {/* Signature Block */}
-                  <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="pt-6 border-t border-gray-200">
                     <div>
                       <h4 className="text-2xl font-black text-[#002b49] tracking-tight">Mr. Antonio</h4>
                       <p className="text-sm font-bold text-[#0099e5]">CEO &amp; Founder</p>
                       <p className="text-xs text-gray-500 mt-0.5">Al Waad Manufacturing and Packaging Company</p>
-                    </div>
-
-                    <div className="flex items-center space-x-3">
-                      <Link
-                        href="/contact"
-                        className="px-6 py-2.5 rounded-full bg-[#002b49] hover:bg-[#0099e5] text-white font-bold text-xs sm:text-sm transition-all shadow-md"
-                      >
-                        Contact Executive Office
-                      </Link>
                     </div>
                   </div>
 
@@ -535,6 +486,68 @@ export default function AboutPage() {
               >
                 Book ISPM 15 Batch
               </button>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            QATAR CSR — Corporate Social Responsibility
+            ========================================================================= */}
+        <section className="py-20 bg-white border-b border-gray-100" id="csr">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+              {/* Left — Image */}
+              <div className="relative w-full h-[300px] sm:h-[400px] rounded-3xl overflow-hidden shadow-xl">
+                <Image
+                  src="https://images.unsplash.com/photo-1593113630400-ea4288922559?q=80&w=1600&auto=format&fit=crop"
+                  alt="AWMPACK Qatar CSR — Community & Environment"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/70 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5">
+                  <span className="inline-flex items-center space-x-2 bg-white/20 border border-white/40 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full backdrop-blur-md">
+                    🇶🇦 Qatar CSR Initiative
+                  </span>
+                </div>
+              </div>
+
+              {/* Right — Content */}
+              <div className="space-y-5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0099e5]">
+                  Corporate Social Responsibility
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-black text-[#002b49] tracking-tight leading-tight">
+                  Giving Back to Qatar &amp; Our Community
+                </h2>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  At AWMPACK, our responsibility extends beyond manufacturing. As a proud Qatari company, we are committed to supporting local communities, protecting the environment, and contributing to Qatar National Vision 2030 through sustainable operations and responsible business practices.
+                </p>
+                <ul className="space-y-3">
+                  {[
+                    "Supporting local Qatari workforce development & training",
+                    "Zero-landfill wood recycling — Waste to Usable Product initiative",
+                    "FSC® certified sustainable timber sourcing",
+                    "ICV certified — maximizing In-Country Value for Qatar",
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start space-x-3 text-sm text-gray-700">
+                      <span className="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-2">
+                  <Link
+                    href="/contact"
+                    className="inline-block bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-sm px-8 py-3 rounded-full shadow-md hover:shadow-lg transition-all"
+                  >
+                    Learn About Our Values
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>

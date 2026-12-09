@@ -170,64 +170,78 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
     },
   ];
 
+  const heroSlides = [
+    "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=90&w=2400&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1553413077-190dd305871c?q=90&w=2400&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=90&w=2400&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=90&w=2400&auto=format&fit=crop",
+  ];
+
+  const [currentSlide, setCurrentSlide] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
+
   return (
     <div className="w-full text-[#002b49]">
       {/* =========================================================================
-          SECTION 1: HERO - AWMPACK (Al Waad Manufacturing Packaging Company)
+          SECTION 1: HERO SLIDER - 4 Slides Auto-Transition
           ========================================================================= */}
       <section className="relative w-full">
-        {/* Hero Image Banner */}
-        <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[480px] overflow-hidden">
-          <Image
-            src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=90&w=2400&auto=format&fit=crop"
-            alt="AWMPACK Industrial Wooden Pallets Warehouse Facility"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center brightness-105 contrast-105"
-          />
-          {/* High-clarity directional gradient: dark under text, crystal clear transparent on right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#001424]/90 via-[#001c33]/60 via-50% to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/40 via-transparent to-black/20"></div>
+        {/* Slider Container */}
+        <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[520px] overflow-hidden">
 
-          {/* Hero Typography */}
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
-              <div className="max-w-3xl space-y-3.5">
-                <div className="inline-flex items-center space-x-2 bg-[#0099e5]/25 border border-[#0099e5]/40 text-blue-200 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full backdrop-blur-md">
-                  <span>Waste to Usable Product • State of Qatar 🇶🇦</span>
-                </div>
-
-                <div className="space-y-1">
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
-                    Quality, Durability, and Reliability in Every Pallet
-                  </h1>
-                  <p className="text-blue-300 text-xs sm:text-sm font-bold tracking-wide uppercase">
-                    Al Waad Manufacturing Packaging Company (AWMPC)
-                  </p>
-                </div>
-
-                <p className="text-xs sm:text-sm text-gray-200 max-w-2xl leading-relaxed">
-                  Qatar&apos;s foremost manufacturer of industrial wooden pallets, custom export crates, certified ISPM 15 heat treatment, and compressed sawdust wood blocks. Based in Birkat Al-Awamer, Al Wukair.
-                </p>
-
-                <div className="pt-1.5 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => onOpenContactWithTopic("Pallet & Crating Quote Request")}
-                    className="px-6 py-2.5 bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-xs sm:text-sm rounded-full shadow-md hover:shadow-lg transition-all"
-                  >
-                    Request Factory Quote
-                  </button>
-                  <Link
-                    href="/solutions"
-                    className="px-6 py-2.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-xs sm:text-sm rounded-full backdrop-blur-sm transition-all"
-                  >
-                    Explore Product Range
-                  </Link>
-                </div>
-              </div>
+          {/* Slides */}
+          {heroSlides.map((src, idx) => (
+            <div
+              key={idx}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
+                }`}
+            >
+              <Image
+                src={src}
+                alt={`AWMPACK slide ${idx + 1}`}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
             </div>
+          ))}
+
+          {/* Dot Indicators */}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+            {heroSlides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentSlide(idx)}
+                className={`transition-all duration-300 rounded-full ${idx === currentSlide
+                  ? "w-6 h-2.5 bg-[#0099e5]"
+                  : "w-2.5 h-2.5 bg-white/50 hover:bg-white/80"
+                  }`}
+              />
+            ))}
           </div>
+
+          {/* Left Arrow */}
+          <button
+            onClick={() => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
+          >
+            <ChevronRight className="w-4 h-4 rotate-180" />
+          </button>
+
+          {/* Right Arrow */}
+          <button
+            onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
 
         {/* 4 Pillars White Section Below Hero */}
@@ -765,77 +779,6 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
       </section>
 
       {/* =========================================================================
-          SECTION 7: "About us" (Deep Royal Navy Blue with 4 Big Numbers)
-          ========================================================================= */}
-      <section className="py-24 bg-[#00223a] text-white relative overflow-hidden" id="about-stats">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 text-center space-y-12">
-          <div className="max-w-3xl mx-auto space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0099e5]">
-              Al Waad Manufacturing Packaging Company (AWMPC)
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-              About AWMPACK
-            </h2>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl mx-auto">
-              Under the visionary leadership of our CEO &amp; Founder <strong>Mr. Antonio</strong>, AWMPACK delivers superior packaging solutions through advanced automated technology, responsible FSC® timber sourcing, and groundbreaking wood recycling under the motto <em>&quot;Waste to Usable Product.&quot;</em>
-            </p>
-          </div>
-
-          {/* 4 Big White Numbers */}
-          <FadeInStagger className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto py-6">
-            <FadeInStaggerItem className="space-y-1">
-              <p className="text-4xl sm:text-6xl font-black text-white tracking-tight">
-                <AnimatedCounter target={15000} />
-              </p>
-              <div className="w-8 h-1 bg-[#0099e5] mx-auto my-2 rounded-full"></div>
-              <p className="text-xs uppercase tracking-wider text-gray-300 font-bold">
-                m² Facility Area
-              </p>
-            </FadeInStaggerItem>
-
-            <FadeInStaggerItem className="space-y-1">
-              <p className="text-4xl sm:text-6xl font-black text-white tracking-tight">
-                <AnimatedCounter target={500} suffix="K+" />
-              </p>
-              <div className="w-8 h-1 bg-[#0099e5] mx-auto my-2 rounded-full"></div>
-              <p className="text-xs uppercase tracking-wider text-gray-300 font-bold">
-                Pallets Capacity
-              </p>
-            </FadeInStaggerItem>
-
-            <FadeInStaggerItem className="space-y-1">
-              <p className="text-4xl sm:text-6xl font-black text-white tracking-tight">
-                <AnimatedCounter target={100} suffix="%" />
-              </p>
-              <div className="w-8 h-1 bg-[#0099e5] mx-auto my-2 rounded-full"></div>
-              <p className="text-xs uppercase tracking-wider text-gray-300 font-bold">
-                ISPM 15 &amp; FSC® Compliant
-              </p>
-            </FadeInStaggerItem>
-
-            <FadeInStaggerItem className="space-y-1">
-              <p className="text-4xl sm:text-6xl font-black text-white tracking-tight">
-                ICV
-              </p>
-              <div className="w-8 h-1 bg-[#0099e5] mx-auto my-2 rounded-full"></div>
-              <p className="text-xs uppercase tracking-wider text-gray-300 font-bold">
-                Certified Qatar Value
-              </p>
-            </FadeInStaggerItem>
-          </FadeInStagger>
-
-          <div>
-            <Link
-              href="/about"
-              className="inline-block bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-sm px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all"
-            >
-              Read more about AWMPACK
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
           SECTION 8: LOGISTICS & POOLING ("Optimizing your logistics flow")
           ========================================================================= */}
       <section className="py-20 bg-white border-b border-gray-100" id="logistics-flow">
@@ -935,7 +878,71 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
         </div>
       </section>
 
-            {/* =========================================================================
+      {/* =========================================================================
+          QATAR CSR — Corporate Social Responsibility
+          ========================================================================= */}
+      <section className="py-20 bg-white border-b border-gray-100" id="csr">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* Left — Image */}
+            <FadeIn direction="left">
+              <div className="relative w-full h-[300px] sm:h-[400px] rounded-3xl overflow-hidden shadow-xl">
+                <Image
+                  src="https://images.unsplash.com/photo-1593113630400-ea4288922559?q=80&w=1600&auto=format&fit=crop"
+                  alt="AWMPACK Qatar CSR — Community & Environment"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/70 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5">
+                  <span className="inline-flex items-center space-x-2 bg-white/20 border border-white/40 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full backdrop-blur-md">
+                    🇶🇦 Qatar CSR Initiative
+                  </span>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Right — Content */}
+            <FadeIn direction="right" className="space-y-5">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0099e5]">
+                Corporate Social Responsibility
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#002b49] tracking-tight leading-tight">
+                Giving Back to Qatar &amp; Our Community
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                At AWMPACK, our responsibility extends beyond manufacturing. As a proud Qatari company, we are committed to supporting local communities, protecting the environment, and contributing to Qatar National Vision 2030 through sustainable operations and responsible business practices.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Supporting local Qatari workforce development & training",
+                  "Zero-landfill wood recycling — Waste to Usable Product initiative",
+                  "FSC® certified sustainable timber sourcing",
+                  "ICV certified — maximizing In-Country Value for Qatar",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start space-x-3 text-sm text-gray-700">
+                    <span className="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-2">
+                <Link
+                  href="/about"
+                  className="inline-block bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-sm px-8 py-3 rounded-full shadow-md hover:shadow-lg transition-all"
+                >
+                  Learn About Our Values
+                </Link>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           FACTORY & PRODUCT GALLERY SHOWCASE (Real Client Production Photos)
           ========================================================================= */}
       <section className="py-20 bg-[#f8fafc] border-b border-gray-100" id="factory-gallery">
@@ -1007,7 +1014,7 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
         </div>
       </section>
 
-{/* =========================================================================
+      {/* =========================================================================
           SECTION 10: "Turnkey Packaging Solutions"
           ========================================================================= */}
       <section className="py-20 bg-white" id="solutions-banner">

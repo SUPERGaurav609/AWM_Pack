@@ -617,12 +617,12 @@ export default function GalleryPage() {
     },
     {
       id: "client-gallery-57",
-      title: "Delta Industrial Plywood Export Cases Storage Wall",
+      title: "Industrial Plywood Export Cases Storage Wall",
       category: "boxes",
       categoryName: "Boxes & Crates",
-      image: "/gallery/57.jpeg",
-      badge: "Delta Export Cases",
-      description: "Multi-tier warehouse staging grid of certified Delta branded plywood shipping cases with integrated 4-way pallet skids ready for container stuffing and global delivery.",
+      image: "/gallery/38.jpeg",
+      badge: "Export Cases",
+      description: "Multi-tier warehouse staging grid of certified plywood shipping cases with integrated 4-way pallet skids ready for container stuffing and global delivery.",
       link: "/solutions/wooden-boxes-crates",
     },
     {
@@ -877,11 +877,10 @@ export default function GalleryPage() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-full transition-all ${
-                    activeCategory === cat.id
+                  className={`px-3.5 py-1.5 rounded-full transition-all ${activeCategory === cat.id
                       ? "bg-[#002b49] text-white shadow-xs"
                       : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
-                  }`}
+                    }`}
                 >
                   {cat.label}
                 </button>
@@ -909,88 +908,88 @@ export default function GalleryPage() {
                     <div
                       className="bg-[#f8fafc] border border-gray-200/90 rounded-3xl overflow-hidden hover:shadow-xl hover:border-[#0099e5]/60 transition-all flex flex-col justify-between group h-full"
                     >
-                  {/* Image container */}
-                  <div
-                    className="relative w-full h-[260px] sm:h-[300px] bg-white cursor-pointer overflow-hidden"
-                    onClick={() =>
-                      setSelectedImage({
-                        src: item.image,
-                        title: item.title,
-                        category: item.categoryName,
-                        description: item.description,
-                        link: item.link,
-                      })
-                    }
-                  >
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-                      className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                    />
-
-                    <div className="absolute top-4 left-4 bg-[#002b49]/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">
-                      {item.badge}
-                    </div>
-
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="px-4 py-2 bg-white/90 text-[#002b49] rounded-full text-xs font-bold shadow-lg flex items-center space-x-1.5">
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Click to Enlarge</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
-                    <div className="space-y-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#0099e5]">
-                        {item.categoryName}
-                      </span>
-                      <h3 className="text-lg font-black text-[#002b49] group-hover:text-[#0099e5] transition-colors leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-gray-600 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-gray-200/60 flex items-center justify-between">
-                      {item.link ? (
-                        <Link
-                          href={item.link}
-                          className="text-xs font-bold text-[#002b49] hover:text-[#0099e5] flex items-center space-x-1"
-                        >
-                          <span>View Product Specs</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      ) : (
-                        <span className="text-xs text-gray-400 font-semibold">Official Regulation</span>
-                      )}
-
-                      <button
-                        onClick={() => {
+                      {/* Image container */}
+                      <div
+                        className="relative w-full h-[260px] sm:h-[300px] bg-white cursor-pointer overflow-hidden"
+                        onClick={() =>
                           setSelectedImage({
                             src: item.image,
                             title: item.title,
                             category: item.categoryName,
                             description: item.description,
                             link: item.link,
-                          });
-                        }}
-                        className="p-2 text-gray-400 hover:text-[#0099e5] hover:bg-white rounded-full transition-colors"
-                        title="Enlarge"
+                          })
+                        }
                       >
-                        <Maximize2 className="w-4 h-4" />
-                      </button>
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                          className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                        />
+
+                        <div className="absolute top-4 left-4 bg-[#002b49]/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">
+                          {item.badge}
+                        </div>
+
+                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <span className="px-4 py-2 bg-white/90 text-[#002b49] rounded-full text-xs font-bold shadow-lg flex items-center space-x-1.5">
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>Click to Enlarge</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Card Body */}
+                      <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div className="space-y-1.5">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#0099e5]">
+                            {item.categoryName}
+                          </span>
+                          <h3 className="text-lg font-black text-[#002b49] group-hover:text-[#0099e5] transition-colors leading-snug">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs text-gray-600 leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-4 border-t border-gray-200/60 flex items-center justify-between">
+                          {item.link ? (
+                            <Link
+                              href={item.link}
+                              className="text-xs font-bold text-[#002b49] hover:text-[#0099e5] flex items-center space-x-1"
+                            >
+                              <span>View Product Specs</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          ) : (
+                            <span className="text-xs text-gray-400 font-semibold">Official Regulation</span>
+                          )}
+
+                          <button
+                            onClick={() => {
+                              setSelectedImage({
+                                src: item.image,
+                                title: item.title,
+                                category: item.categoryName,
+                                description: item.description,
+                                link: item.link,
+                              });
+                            }}
+                            className="p-2 text-gray-400 hover:text-[#0099e5] hover:bg-white rounded-full transition-colors"
+                            title="Enlarge"
+                          >
+                            <Maximize2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </HoverCard>
-            </FadeInStaggerItem>
-          ))}
-        </FadeInStagger>
+                  </HoverCard>
+                </FadeInStaggerItem>
+              ))}
+            </FadeInStagger>
           </div>
         </section>
 
