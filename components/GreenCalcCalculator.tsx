@@ -130,7 +130,8 @@ export default function GreenCalcCalculator({ onOpenContactWithTopic }: GreenCal
                     <option>Energy & Power Generation</option>
                     <option>LiB & E-Mobility (Batteries)</option>
                     <option>Healthcare & MedTech</option>
-                    <option>Semiconductors</option>
+                    <option>Food & Non-Food (FMCG)</option>
+                    <option>Fine Arts Packaging</option>
                     <option>Heavy Industrial Equipment</option>
                   </select>
                 </div>

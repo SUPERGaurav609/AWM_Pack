@@ -325,10 +325,10 @@ export default function ConsultingHubPage() {
                 &ldquo;AWMPC is working professionally and has extensive knowledge within the wood packaging area. Our cooperation with AWMPC has resulted in an optimization of Qatar&apos;s wood packaging solutions.&rdquo;
               </p>
               <h5 className="font-black text-white text-base tracking-wide">
-                ANTONIO ROSTIROLLA
+                Mr. Antonio Rostirolla
               </h5>
               <p className="text-xs font-semibold text-[#0099e5] uppercase">
-                CEO OF ALWAAD MANUFACTURING PACKAGING COMPANY - QATAR
+                FOUNDER &amp; CEO OF ALWAAD MANUFACTURING PACKAGING COMPANY - QATAR
               </p>
             </div>
           </div>

@@ -54,10 +54,10 @@ const industryDropdownCards = [
     href: "/industries#energy",
   },
   {
-    id: "lib-emobility",
-    title: "LIB & E-MOBILITY",
-    image: "/industry/lib.png",
-    href: "/industries#lib-emobility",
+    id: "food-non-food",
+    title: "FOOD & NON-FOOD",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop",
+    href: "/industries#food-non-food",
   },
   {
     id: "datacom-cloud",
@@ -90,10 +90,10 @@ const industryDropdownCards = [
     href: "/industries#telecom",
   },
   {
-    id: "semiconductors",
-    title: "SEMICONDUCTORS",
-    image: "/industry/semiconductor.png",
-    href: "/industries#semiconductors",
+    id: "lib-emobility",
+    title: "LIB & E-MOBILITY",
+    image: "/industry/lib.png",
+    href: "/industries#lib-emobility",
   },
 ];
 
@@ -1127,10 +1127,10 @@ export default function Header({ onOpenSearch, onOpenContact }: HeaderProps) {
                     </p>
                     <div className="border-t border-blue-100/80 pt-2">
                       <span className="text-xs font-black text-[#002b49] block">
-                        ANTONIO ROSTIROLLA
+                        Mr. Antonio Rostirolla
                       </span>
                       <span className="text-[10px] font-bold text-gray-500 uppercase">
-                        CEO, AWMPC - Qatar
+                        Founder &amp; CEO, AWMPC - Qatar
                       </span>
                     </div>
                   </div>

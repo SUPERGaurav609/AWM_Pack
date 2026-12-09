@@ -20,6 +20,7 @@ import {
   Sparkles,
   TrendingUp,
   Share2,
+  ExternalLink,
 } from "lucide-react";
 
 export default function InsightsPage() {
@@ -28,7 +29,30 @@ export default function InsightsPage() {
   const [contactTopic, setContactTopic] = useState("AWMPACK Insights");
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const articles = [
+  const articles: {
+    id: number;
+    category: string;
+    tag: string;
+    title: string;
+    excerpt: string;
+    readTime: string;
+    date: string;
+    image: string;
+    externalUrl?: string;
+  }[] = [
+    {
+      id: 7,
+      category: "news",
+      tag: "Qatar Tribune • Press",
+      title: "EPR & Al Waad Partner to Promote Wood & Paper Waste Recycling in Qatar",
+      excerpt:
+        "Al Waad Packaging Manufacturing Company (AWMPC), led by Founder & CEO Mr. Antonio Rostirolla, signed an MoU with Elite Paper Recycling (EPR) to raise environmental awareness, support school recycling outreach, and sponsor EPR's Eco-Dome sustainability project.",
+      readTime: "Press Feature",
+      date: "Qatar Tribune",
+      image: "/qatar-csr-partnership.jpg",
+      externalUrl:
+        "https://www.qatar-tribune.com/article/169188/NATION/EPR-and-Al-Waad-to-promote-wood-paper-waste-recycling",
+    },
     {
       id: 1,
       category: "articles",
@@ -211,7 +235,7 @@ export default function InsightsPage() {
                         src={item.image}
                         alt={item.title}
                         fill
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-3 left-3 bg-[#002b49]/90 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm">
                         {item.tag}
@@ -233,27 +257,52 @@ export default function InsightsPage() {
                     </div>
                   </div>
 
-                  <div className="p-6 pt-0 border-t border-gray-100 flex items-center justify-between">
-                    <button
-                      onClick={() => {
-                        setContactTopic(`Inquiry about ${item.title}`);
-                        setContactOpen(true);
-                      }}
-                      className="inline-flex items-center text-xs font-bold text-[#0099e5] group-hover:translate-x-1 transition-transform"
-                    >
-                      <span>Read Full Story</span>
-                      <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                    </button>
-                    <button
-                      onClick={() => {
-                        setContactTopic(`Download spec: ${item.title}`);
-                        setContactOpen(true);
-                      }}
-                      title="Download PDF"
-                      className="p-1 text-gray-400 hover:text-[#002b49]"
-                    >
-                      <Download className="w-4 h-4" />
-                    </button>
+                  <div className="p-6 pt-3 border-t border-gray-100 flex items-center justify-between">
+                    {item.externalUrl ? (
+                      <>
+                        <a
+                          href={item.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-xs font-bold text-[#0099e5] group-hover:translate-x-1 transition-transform"
+                        >
+                          <span>Read on Qatar Tribune</span>
+                          <ExternalLink className="w-3.5 h-3.5 ml-1" />
+                        </a>
+                        <a
+                          href={item.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Open Qatar Tribune Article"
+                          className="p-1 text-gray-400 hover:text-[#002b49]"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          onClick={() => {
+                            setContactTopic(`Inquiry about ${item.title}`);
+                            setContactOpen(true);
+                          }}
+                          className="inline-flex items-center text-xs font-bold text-[#0099e5] group-hover:translate-x-1 transition-transform"
+                        >
+                          <span>Read Full Story</span>
+                          <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                        </button>
+                        <button
+                          onClick={() => {
+                            setContactTopic(`Download spec: ${item.title}`);
+                            setContactOpen(true);
+                          }}
+                          title="Download PDF"
+                          className="p-1 text-gray-400 hover:text-[#002b49]"
+                        >
+                          <Download className="w-4 h-4" />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </article>
               ))}

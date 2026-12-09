@@ -32,6 +32,7 @@ import {
   CheckCircle,
   Clock,
   Layers,
+  ExternalLink,
 } from "lucide-react";
 
 export default function AboutPage() {
@@ -232,7 +233,7 @@ export default function AboutPage() {
                   <span>Executive Leadership • Global Vision</span>
                 </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#002b49] tracking-tight">
-                  A Message from Our CEO &amp; Founder
+                  A Message from Our Founder &amp; CEO
                 </h2>
                 <p className="text-sm sm:text-base font-bold text-[#0099e5] tracking-wide">
                   Building Strength. Delivering Excellence. Shaping a Sustainable Future.
@@ -243,7 +244,7 @@ export default function AboutPage() {
               {/* CEO Content Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-                {/* Left: Professional Photo of Mr. Antonio (Sticky on Desktop) */}
+                {/* Left: Professional Photo of Mr. Antonio Rostirolla (Sticky on Desktop) */}
                 <div className="lg:col-span-5 flex justify-center lg:sticky lg:top-28">
                   <div className="relative w-full max-w-md">
                     {/* Glowing Decorative Backdrop */}
@@ -254,7 +255,7 @@ export default function AboutPage() {
                       <div className="relative w-full aspect-[4/5] sm:h-[500px]">
                         <Image
                           src="/ceo.jpg"
-                          alt="Mr. Antonio - CEO & Founder, Al Waad Manufacturing and Packaging Company"
+                          alt="Mr. Antonio Rostirolla - Founder & CEO, Al Waad Manufacturing and Packaging Company"
                           fill
                           sizes="(max-width: 1024px) 100vw, 500px"
                           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -267,8 +268,8 @@ export default function AboutPage() {
                           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-0.5 rounded-full inline-block backdrop-blur-md">
                             Executive Leadership
                           </span>
-                          <h3 className="text-2xl font-black text-white">Mr. Antonio</h3>
-                          <p className="text-xs text-blue-200 font-semibold">CEO &amp; Founder</p>
+                          <h3 className="text-2xl font-black text-white">Mr. Antonio Rostirolla</h3>
+                          <p className="text-xs text-blue-200 font-semibold">Founder &amp; CEO</p>
                           <p className="text-[11px] text-gray-300">Al Waad Manufacturing and Packaging Company</p>
                         </div>
                       </div>
@@ -374,8 +375,8 @@ export default function AboutPage() {
                   {/* Signature Block */}
                   <div className="pt-6 border-t border-gray-200">
                     <div>
-                      <h4 className="text-2xl font-black text-[#002b49] tracking-tight">Mr. Antonio</h4>
-                      <p className="text-sm font-bold text-[#0099e5]">CEO &amp; Founder</p>
+                      <h4 className="text-2xl font-black text-[#002b49] tracking-tight">Mr. Antonio Rostirolla</h4>
+                      <p className="text-sm font-bold text-[#0099e5]">Founder &amp; CEO</p>
                       <p className="text-xs text-gray-500 mt-0.5">Al Waad Manufacturing and Packaging Company</p>
                     </div>
                   </div>
@@ -491,45 +492,61 @@ export default function AboutPage() {
         </section>
 
         {/* =========================================================================
-            QATAR CSR — Corporate Social Responsibility
+            QATAR CSR & AWARD RECOGNITION — Corporate Social Responsibility
             ========================================================================= */}
         <section className="py-20 bg-white border-b border-gray-100" id="csr">
           <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-              {/* Left — Image */}
-              <div className="relative w-full h-[300px] sm:h-[400px] rounded-3xl overflow-hidden shadow-xl">
-                <Image
-                  src="https://images.unsplash.com/photo-1593113630400-ea4288922559?q=80&w=1600&auto=format&fit=crop"
-                  alt="AWMPACK Qatar CSR — Community & Environment"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/70 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5">
-                  <span className="inline-flex items-center space-x-2 bg-white/20 border border-white/40 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full backdrop-blur-md">
-                    🇶🇦 Qatar CSR Initiative
-                  </span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              {/* Left — Official Qatar CSR Award Photo */}
+              <div className="lg:col-span-7">
+                <div
+                  onClick={() => setSelectedImage("/qatar-csr-award.jpg")}
+                  className="group relative rounded-3xl overflow-hidden shadow-xl border border-gray-200/80 bg-[#001829] cursor-pointer"
+                >
+                  <div className="relative w-full aspect-[1024/403] overflow-hidden">
+                    <Image
+                      src="/qatar-csr-award.jpg"
+                      alt="AWMPACK receiving Qatar CSR Award — CSR Initiative in the Environmental Sector"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 60vw"
+                      className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4 sm:p-5 bg-gradient-to-r from-[#001829] to-[#002b49] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-blue-900/60">
+                    <div className="space-y-0.5">
+                      <span className="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                        <Award className="w-3.5 h-3.5" />
+                        <span>🇶🇦 Qatar CSR Award Recognition</span>
+                      </span>
+                      <p className="text-xs sm:text-sm font-bold text-white">
+                        CSR Initiative in the Environmental Sector — Al Waad Manufacturing Packaging Company
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-semibold text-blue-200 bg-white/10 px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center">
+                      Click to enlarge 🔍
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Right — Content */}
-              <div className="space-y-5">
+              <div className="lg:col-span-5 space-y-5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0099e5]">
-                  Corporate Social Responsibility
+                  Qatar CSR Summit 2023 • Environmental Award
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-black text-[#002b49] tracking-tight leading-tight">
-                  Giving Back to Qatar &amp; Our Community
+                  Best CSR in Environmental Sector &amp; Giving Back to Qatar
                 </h2>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  At AWMPACK, our responsibility extends beyond manufacturing. As a proud Qatari company, we are committed to supporting local communities, protecting the environment, and contributing to Qatar National Vision 2030 through sustainable operations and responsible business practices.
+                  At AWMPACK, our responsibility extends beyond manufacturing. Honored at the <strong>Qatar CSR Summit 2023</strong> for <strong>Best CSR in Environmental Sector</strong>, we partner with local environmental leaders to raise public awareness on recycling and contribute to Qatar National Vision 2030.
                 </p>
                 <ul className="space-y-3">
                   {[
+                    "Winner: Best CSR in Environmental Sector — Qatar CSR Summit 2023",
+                    "Partnership Declaration with Elite Paper Recycling for public environmental awareness",
                     "Supporting local Qatari workforce development & training",
                     "Zero-landfill wood recycling — Waste to Usable Product initiative",
-                    "FSC® certified sustainable timber sourcing",
-                    "ICV certified — maximizing In-Country Value for Qatar",
+                    "FSC® certified timber & ICV certified — maximizing In-Country Value for Qatar",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start space-x-3 text-sm text-gray-700">
                       <span className="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -546,6 +563,87 @@ export default function AboutPage() {
                   >
                     Learn About Our Values
                   </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Row: Official Award Trophy & Environmental Partnership Photo */}
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Card 1: Qatar CSR Summit 2023 Trophy */}
+              <div
+                onClick={() => setSelectedImage("/qatar-csr-trophy-2023.jpg")}
+                className="group rounded-3xl overflow-hidden shadow-lg border border-gray-200/80 bg-white cursor-pointer flex flex-col justify-between hover:border-[#0099e5]/60 hover:shadow-xl transition-all"
+              >
+                <div className="relative w-full h-[280px] sm:h-[320px] bg-[#f1f3f5] overflow-hidden">
+                  <Image
+                    src="/qatar-csr-trophy-2023.jpg"
+                    alt="Qatar CSR Summit 2023 Trophy - Al Waad Packaging Manufacturing - Best CSR in Environmental Sector"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 left-4 bg-[#002b49]/90 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">
+                    Qatar CSR Summit 2023
+                  </div>
+                  <div className="absolute bottom-3 right-3 bg-[#002b49]/80 text-blue-100 text-[11px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                    Click to enlarge 🔍
+                  </div>
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-gray-100 space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">
+                    Official Award Trophy
+                  </span>
+                  <h3 className="text-lg font-black text-[#002b49] group-hover:text-[#0099e5] transition-colors">
+                    Best CSR in Environmental Sector
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Awarded to Al Waad Packaging Manufacturing at the Qatar CSR Summit 2023 for environmental leadership and circular wood waste management.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 2: Partnership Declaration Photo */}
+              <div
+                onClick={() => setSelectedImage("/qatar-csr-partnership.jpg")}
+                className="group rounded-3xl overflow-hidden shadow-lg border border-gray-200/80 bg-white cursor-pointer flex flex-col justify-between hover:border-[#0099e5]/60 hover:shadow-xl transition-all"
+              >
+                <div className="relative w-full h-[280px] sm:h-[320px] bg-gray-100 overflow-hidden">
+                  <Image
+                    src="/qatar-csr-partnership.jpg"
+                    alt="Signature of Partnership Declaration for Public Awareness on Environmental Recycling - AWMPC and Elite Paper Recycling"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 left-4 bg-emerald-700/90 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">
+                    Strategic Environmental Partnership
+                  </div>
+                  <div className="absolute bottom-3 right-3 bg-[#002b49]/80 text-blue-100 text-[11px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                    Click to enlarge 🔍
+                  </div>
+                </div>
+                <div className="p-5 sm:p-6 bg-white border-t border-gray-100 space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0099e5] block">
+                    AWMPC × Elite Paper Recycling
+                  </span>
+                  <h3 className="text-lg font-black text-[#002b49] group-hover:text-[#0099e5] transition-colors">
+                    Public Awareness on Environmental Recycling
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    Official signature of partnership declaration promoting industrial recycling and environmental awareness across Qatar, including EPR&apos;s Eco-Dome sustainability initiative.
+                  </p>
+                  <div className="pt-2">
+                    <a
+                      href="https://www.qatar-tribune.com/article/169188/NATION/EPR-and-Al-Waad-to-promote-wood-paper-waste-recycling"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#0099e5] hover:text-[#002b49] transition-colors"
+                    >
+                      <span>Read Full Coverage on Qatar Tribune</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

@@ -24,6 +24,7 @@ import {
   Truck,
   Droplet,
   UtensilsCrossed,
+  Palette,
 } from "lucide-react";
 
 export default function IndustriesPage() {
@@ -183,6 +184,25 @@ export default function IndustriesPage() {
         "Ventilated crates and collars for fresh produce, cold-chain pallets with moisture-resistant coatings",
       ],
       standards: ["HACCP Compliant", "ISPM 15 (HT Only)", "Food-Grade Hygienic"],
+    },
+    {
+      id: "fine-arts-packaging",
+      name: "Fine Arts Packaging (Museums, Galleries & Valuable Artifacts)",
+      icon: Palette,
+      tag: "Museum-Grade Protection",
+      image: "/industry/fine-arts.jpg",
+      summary: "Custom museum-grade climate-controlled wooden crates, archival acid-free cushioning, and zero-vibration transit systems engineered for priceless paintings, sculptures, and cultural heritage exhibitions across Qatar.",
+      challenges: [
+        "Extreme fragility of canvas paintings, antiquities, sculptures, and glass artworks",
+        "Temperature, relative humidity fluctuations, and shock vibration during air/sea transit",
+        "Strict museum conservation standards requiring non-off-gassing, pH-neutral interior materials",
+      ],
+      solutions: [
+        "Museum-grade ISPM 15 certified plywood crates with insulated thermal & vapor barrier linings",
+        "Archival acid-free foam cradles custom-contoured to each artwork's exact geometry",
+        "ShockWatch, TiltWatch, and climate telemetry seals for white-glove international art logistics",
+      ],
+      standards: ["ISPM 15 Certified", "Archival Acid-Free", "Climate & Shock Isolated"],
     },
   ];
 

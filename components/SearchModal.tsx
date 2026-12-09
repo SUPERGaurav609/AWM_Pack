@@ -74,6 +74,20 @@ const SEARCH_DATABASE = [
     desc: "How global manufacturers can prepare for European Packaging Waste Regulations.",
     icon: FileText,
   },
+  {
+    title: "Food & Non-Food Industries Packaging",
+    category: "Industries",
+    href: "/industries#food-non-food",
+    desc: "Food-grade hygienic wooden pallets and HACCP-compliant packaging for FMCG and cold-chain logistics.",
+    icon: Building2,
+  },
+  {
+    title: "Fine Arts & Museum Crating",
+    category: "Industries",
+    href: "/industries#fine-arts-packaging",
+    desc: "Museum-grade climate-controlled wooden crates and archival cushioning for paintings and sculptures.",
+    icon: Building2,
+  },
 ];
 
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {

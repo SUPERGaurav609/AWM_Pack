@@ -226,10 +226,10 @@ export default function NoCureNoPayPage() {
                       </div>
                       <div>
                         <h5 className="font-black text-[#002b49] text-sm tracking-wide">
-                          ANTONIO ROSTIROLLA
+                          Mr. Antonio Rostirolla
                         </h5>
                         <p className="text-[11px] font-bold text-gray-500 uppercase">
-                          CEO of Al Waad Manufacturing Packaging Company - Qatar
+                          Founder &amp; CEO of Al Waad Manufacturing Packaging Company - Qatar
                         </p>
                       </div>
                     </div>
