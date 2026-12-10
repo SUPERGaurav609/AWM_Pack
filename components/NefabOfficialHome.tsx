@@ -171,11 +171,64 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
   ];
 
   const heroSlides = [
-    "/hero-slide-1.jpg",
-    "/hero-slide-2.jpg",
-    "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=90&w=2400&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=90&w=2400&auto=format&fit=crop",
-    "/heat-treatment-chamber.png",
+    {
+      src: "/hero-slide-1.jpg",
+      alt: "AWMPACK automated wooden pallet manufacturing line in Qatar",
+      badge: "Made in Qatar • Automated Pallet Production",
+      title: "Precision Wooden Pallets Engineered for Heavy Industry",
+      subtitle:
+        "High-capacity automated assembly lines in Birkat Al-Awamer delivering AWMPC, Euro, and custom 4-way pallets across Qatar.",
+      ctaLabel: "Explore Pallet Solutions",
+      ctaHref: "/solutions/awmpc-pallets",
+      contactTopic: "Wooden Pallets Inquiry",
+    },
+    {
+      src: "/hero-slide-2.jpg",
+      alt: "AWMPACK seaworthy plywood export crates, timber skids, and hinged pallet collars",
+      badge: "Custom Export Packaging • Port Ready",
+      title: "Seaworthy Export Crates, Skids & Hinged Collars",
+      subtitle:
+        "Heavy-duty plywood boxes, reinforced machinery skids, and modular pallet collars built for safe international shipping.",
+      ctaLabel: "View Boxes & Crates",
+      ctaHref: "/solutions/wooden-boxes-crates",
+      secondaryLabel: "View Factory Gallery",
+      secondaryHref: "/gallery",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=90&w=2400&auto=format&fit=crop",
+      alt: "AWMPACK sustainable wood recycling and circular economy in Qatar",
+      badge: "Circular Economy • Zero-Landfill Initiative",
+      title: "Waste to Usable Product — Sustainable Wood Recycling",
+      subtitle:
+        "Transforming industrial wood scraps and sawdust into high-density compressed wood blocks for a greener Qatar.",
+      ctaLabel: "Explore Sustainability",
+      ctaHref: "/sustainability",
+      secondaryLabel: "CSR & Awards",
+      secondaryHref: "/awards",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=90&w=2400&auto=format&fit=crop",
+      alt: "AWMPACK nationwide industrial pallet logistics and supply chain across Qatar",
+      badge: "24–48h Dispatch • Hamad Port & Industrial Hubs",
+      title: "Optimizing Qatar's Industrial Logistics & Pallet Pooling",
+      subtitle:
+        "Closed-loop pallet repair, sorting, and rapid highway delivery serving Ras Laffan, Mesaieed, and Doha Industrial Area.",
+      ctaLabel: "No-Cure No-Pay Audit",
+      ctaHref: "/consulting/no-cure-no-pay",
+      secondaryLabel: "Contact Operations",
+      secondaryHref: "/contact",
+    },
+    {
+      src: "/heat-treatment-chamber.png",
+      alt: "AWMPACK ISPM 15 certified thermal heat treatment kiln chamber",
+      badge: "IPPC Certified • 56°C / 30 Min Thermal Kilns",
+      title: "ISPM 15 Certified Heat Treatment for Global Exports",
+      subtitle:
+        "On-site thermal sterilization kilns in Birkat Al-Awamer ensuring zero customs delays and full international compliance.",
+      ctaLabel: "Learn About ISPM 15",
+      ctaHref: "/solutions/heat-treatment",
+      contactTopic: "ISPM 15 Heat Treatment Batch",
+    },
   ];
 
   const [currentSlide, setCurrentSlide] = React.useState(0);
@@ -190,27 +243,76 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
   return (
     <div className="w-full text-[#002b49]">
       {/* =========================================================================
-          SECTION 1: HERO SLIDER - 5 Slides Auto-Transition
+          SECTION 1: HERO SLIDER - 5 Slides Auto-Transition with Dynamic Text
           ========================================================================= */}
       <section className="relative w-full">
         {/* Slider Container */}
-        <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[520px] overflow-hidden">
+        <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[520px] overflow-hidden bg-[#001424]">
 
           {/* Slides */}
-          {heroSlides.map((src, idx) => (
+          {heroSlides.map((slide, idx) => (
             <div
               key={idx}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-                }`}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                idx === currentSlide
+                  ? "opacity-100 z-10 pointer-events-auto"
+                  : "opacity-0 z-0 pointer-events-none"
+              }`}
             >
               <Image
-                src={src}
-                alt={`AWMPACK slide ${idx + 1}`}
+                src={slide.src}
+                alt={slide.alt}
                 fill
                 priority={idx === 0}
                 sizes="100vw"
                 className="object-cover object-center"
               />
+              {/* Directional Dark Overlay for High Text Contrast */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#001424]/92 via-[#001c33]/70 via-55% to-[#001424]/25" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/60 via-transparent to-black/20" />
+
+              {/* Slide Text Content */}
+              <div className="relative z-10 h-full flex items-center px-14 sm:px-16 lg:px-20 pb-8">
+                <div className="max-w-2xl space-y-3 sm:space-y-4 text-white">
+                  <span className="inline-flex items-center space-x-2 bg-[#0099e5]/25 border border-[#0099e5]/50 text-blue-200 text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
+                    <span>{slide.badge}</span>
+                  </span>
+
+                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
+                    {slide.title}
+                  </h1>
+
+                  <p className="text-xs sm:text-sm lg:text-base text-gray-200 leading-relaxed max-w-xl">
+                    {slide.subtitle}
+                  </p>
+
+                  <div className="pt-1 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={slide.ctaHref}
+                      className="inline-flex items-center space-x-1.5 bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+                    >
+                      <span>{slide.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+
+                    {slide.contactTopic ? (
+                      <button
+                        onClick={() => onOpenContactWithTopic(slide.contactTopic!)}
+                        className="inline-flex items-center bg-white/15 hover:bg-white/25 border border-white/35 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full backdrop-blur-sm transition-all"
+                      >
+                        Request a Quote
+                      </button>
+                    ) : slide.secondaryLabel && slide.secondaryHref ? (
+                      <Link
+                        href={slide.secondaryHref}
+                        className="inline-flex items-center bg-white/15 hover:bg-white/25 border border-white/35 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full backdrop-blur-sm transition-all"
+                      >
+                        {slide.secondaryLabel}
+                      </Link>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
 
@@ -219,6 +321,7 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
             {heroSlides.map((_, idx) => (
               <button
                 key={idx}
+                aria-label={`Go to slide ${idx + 1}`}
                 onClick={() => setCurrentSlide(idx)}
                 className={`transition-all duration-300 rounded-full ${idx === currentSlide
                   ? "w-6 h-2.5 bg-[#0099e5]"
@@ -230,16 +333,18 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
 
           {/* Left Arrow */}
           <button
+            aria-label="Previous slide"
             onClick={() => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
+            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
           </button>
 
           {/* Right Arrow */}
           <button
+            aria-label="Next slide"
             onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
+            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
