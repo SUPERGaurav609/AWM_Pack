@@ -232,89 +232,125 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
   ];
 
   const [currentSlide, setCurrentSlide] = React.useState(0);
+  const [isTransitioning, setIsTransitioning] = React.useState(true);
+  const extendedSlides = [...heroSlides, heroSlides[0]];
 
   React.useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
+      setIsTransitioning(true);
+      setCurrentSlide((prev) => (prev >= heroSlides.length ? prev : prev + 1));
+    }, 7500);
     return () => clearInterval(timer);
   }, [heroSlides.length]);
+
+  const handleNextSlide = () => {
+    setIsTransitioning(true);
+    setCurrentSlide((prev) => (prev >= heroSlides.length ? prev : prev + 1));
+  };
+
+  const handlePrevSlide = () => {
+    setIsTransitioning(true);
+    setCurrentSlide((prev) => (prev <= 0 ? heroSlides.length - 1 : prev - 1));
+  };
+
+  const handleTransitionEnd = () => {
+    if (currentSlide === heroSlides.length) {
+      setIsTransitioning(false);
+      setCurrentSlide(0);
+      setTimeout(() => {
+        setIsTransitioning(true);
+      }, 40);
+    }
+  };
+
+  const activeDotIndex = currentSlide % heroSlides.length;
 
   return (
     <div className="w-full text-[#002b49]">
       {/* =========================================================================
-          SECTION 1: HERO SLIDER - 5 Slides Auto-Transition with Dynamic Text
+          SECTION 1: HERO SLIDER - 5 Slides Slow Seamless Forward Carousel
           ========================================================================= */}
       <section className="relative w-full">
         {/* Slider Container */}
         <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[520px] overflow-hidden bg-[#001424]">
 
-          {/* Slides */}
-          {heroSlides.map((slide, idx) => (
-            <div
-              key={idx}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                idx === currentSlide
-                  ? "opacity-100 z-10 pointer-events-auto"
-                  : "opacity-0 z-0 pointer-events-none"
-              }`}
-            >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={idx === 0}
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-              {/* Directional Dark Overlay for High Text Contrast */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#001424]/92 via-[#001c33]/70 via-55% to-[#001424]/25" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/60 via-transparent to-black/20" />
+          {/* Horizontal Forward Sliding Track */}
+          <div
+            dir="ltr"
+            onTransitionEnd={handleTransitionEnd}
+            className={`flex h-full ${
+              isTransitioning ? "transition-transform duration-[1200ms] ease-in-out" : ""
+            }`}
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {extendedSlides.map((slide, idx) => (
+              <div
+                key={idx}
+                className="relative w-full h-full shrink-0"
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+                {/* Directional Dark Overlay for High Text Contrast */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#001424]/92 via-[#001c33]/70 via-55% to-[#001424]/25" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#001424]/60 via-transparent to-black/20" />
 
-              {/* Slide Text Content */}
-              <div className="relative z-10 h-full flex items-center px-14 sm:px-16 lg:px-20 pb-8">
-                <div className="max-w-2xl space-y-3 sm:space-y-4 text-white">
-                  <span className="inline-flex items-center space-x-2 bg-[#0099e5]/25 border border-[#0099e5]/50 text-blue-200 text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
-                    <span>{slide.badge}</span>
-                  </span>
+                {/* Slide Text Content */}
+                <div className="relative z-10 h-full flex items-center px-14 sm:px-16 lg:px-20 pb-8">
+                  <div className="max-w-2xl space-y-3 sm:space-y-4 text-white">
+                    <span className="inline-flex items-center space-x-2 bg-[#0099e5]/25 border border-[#0099e5]/50 text-blue-200 text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
+                      <span>{slide.badge}</span>
+                    </span>
 
-                  <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
-                    {slide.title}
-                  </h1>
+                    {idx === 0 ? (
+                      <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
+                        {slide.title}
+                      </h1>
+                    ) : (
+                      <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
+                        {slide.title}
+                      </h2>
+                    )}
 
-                  <p className="text-xs sm:text-sm lg:text-base text-gray-200 leading-relaxed max-w-xl">
-                    {slide.subtitle}
-                  </p>
+                    <p className="text-xs sm:text-sm lg:text-base text-gray-200 leading-relaxed max-w-xl">
+                      {slide.subtitle}
+                    </p>
 
-                  <div className="pt-1 flex flex-wrap items-center gap-3">
-                    <Link
-                      href={slide.ctaHref}
-                      className="inline-flex items-center space-x-1.5 bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
-                    >
-                      <span>{slide.ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-
-                    {slide.contactTopic ? (
-                      <button
-                        onClick={() => onOpenContactWithTopic(slide.contactTopic!)}
-                        className="inline-flex items-center bg-white/15 hover:bg-white/25 border border-white/35 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full backdrop-blur-sm transition-all"
-                      >
-                        Request a Quote
-                      </button>
-                    ) : slide.secondaryLabel && slide.secondaryHref ? (
+                    <div className="pt-1 flex flex-wrap items-center gap-3">
                       <Link
-                        href={slide.secondaryHref}
-                        className="inline-flex items-center bg-white/15 hover:bg-white/25 border border-white/35 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full backdrop-blur-sm transition-all"
+                        href={slide.ctaHref}
+                        className="inline-flex items-center space-x-1.5 bg-[#0099e5] hover:bg-[#0077b6] text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
                       >
-                        {slide.secondaryLabel}
+                        <span>{slide.ctaLabel}</span>
+                        <ArrowRight className="w-4 h-4" />
                       </Link>
-                    ) : null}
+
+                      {slide.contactTopic ? (
+                        <button
+                          onClick={() => onOpenContactWithTopic(slide.contactTopic!)}
+                          className="inline-flex items-center bg-white/15 hover:bg-white/25 border border-white/35 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full backdrop-blur-sm transition-all"
+                        >
+                          Request a Quote
+                        </button>
+                      ) : slide.secondaryLabel && slide.secondaryHref ? (
+                        <Link
+                          href={slide.secondaryHref}
+                          className="inline-flex items-center bg-white/15 hover:bg-white/25 border border-white/35 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full backdrop-blur-sm transition-all"
+                        >
+                          {slide.secondaryLabel}
+                        </Link>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
 
           {/* Dot Indicators */}
           <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
@@ -322,8 +358,11 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
               <button
                 key={idx}
                 aria-label={`Go to slide ${idx + 1}`}
-                onClick={() => setCurrentSlide(idx)}
-                className={`transition-all duration-300 rounded-full ${idx === currentSlide
+                onClick={() => {
+                  setIsTransitioning(true);
+                  setCurrentSlide(idx);
+                }}
+                className={`transition-all duration-300 rounded-full ${idx === activeDotIndex
                   ? "w-6 h-2.5 bg-[#0099e5]"
                   : "w-2.5 h-2.5 bg-white/50 hover:bg-white/80"
                   }`}
@@ -334,7 +373,7 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
           {/* Left Arrow */}
           <button
             aria-label="Previous slide"
-            onClick={() => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+            onClick={handlePrevSlide}
             className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
@@ -343,7 +382,7 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
           {/* Right Arrow */}
           <button
             aria-label="Next slide"
-            onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
+            onClick={handleNextSlide}
             className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white transition-all"
           >
             <ChevronRight className="w-4 h-4" />

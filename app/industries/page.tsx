@@ -171,7 +171,7 @@ export default function IndustriesPage() {
       name: "Food & Non-Food Industries (FMCG, Agriculture & Consumer Goods)",
       icon: UtensilsCrossed,
       tag: "Hygienic & Food-Safe",
-      image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop",
+      image: "/image%20copy%204.png",
       summary: "Food-grade hygienic wooden pallets, chemically clean export crates, and ISPM 15 certified packaging engineered to meet strict food safety regulations for Qatar's FMCG, supermarket, and agricultural supply chains.",
       challenges: [
         "Strict food safety and hygiene compliance requirements (HACCP, FDA, Qatar MOPH standards)",

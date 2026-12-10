@@ -55,8 +55,8 @@ const industryDropdownCards = [
   },
   {
     id: "food-non-food",
-    title: "FOOD & NON-FOOD",
-    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop",
+    title: "Food and Non Food Industries",
+    image: "/image%20copy%204.png",
     href: "/industries#food-non-food",
   },
   {
@@ -1187,7 +1187,7 @@ export default function Header({ onOpenSearch, onOpenContact }: HeaderProps) {
 
                     {/* Card Title Bar (Clean, Bold, Uppercase - Matching Nefab Screenshot) */}
                     <div className="p-3 sm:p-3.5 bg-white border-t border-gray-100 flex items-center justify-between">
-                      <span className="text-[12px] sm:text-[13px] xl:text-[13.5px] font-extrabold uppercase tracking-wider text-[#002b49] group-hover:text-[#0099e5] transition-colors block truncate">
+                      <span className="text-[11.5px] sm:text-[12.5px] xl:text-[13px] font-extrabold uppercase tracking-wide text-[#002b49] group-hover:text-[#0099e5] transition-colors block truncate">
                         {item.title}
                       </span>
                     </div>
