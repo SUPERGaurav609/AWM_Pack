@@ -171,10 +171,11 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
   ];
 
   const heroSlides = [
-    "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=90&w=2400&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1553413077-190dd305871c?q=90&w=2400&auto=format&fit=crop",
+    "/hero-slide-1.jpg",
+    "/hero-slide-2.jpg",
     "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=90&w=2400&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=90&w=2400&auto=format&fit=crop",
+    "/heat-treatment-chamber.png",
   ];
 
   const [currentSlide, setCurrentSlide] = React.useState(0);
@@ -189,7 +190,7 @@ export default function NefabOfficialHome({ onOpenContactWithTopic }: NefabOffic
   return (
     <div className="w-full text-[#002b49]">
       {/* =========================================================================
-          SECTION 1: HERO SLIDER - 4 Slides Auto-Transition
+          SECTION 1: HERO SLIDER - 5 Slides Auto-Transition
           ========================================================================= */}
       <section className="relative w-full">
         {/* Slider Container */}

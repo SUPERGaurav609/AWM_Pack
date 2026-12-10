@@ -270,7 +270,7 @@ export default function GalleryPage() {
       title: "AWMPC Logistics Fleet - Pallet Delivery Truck",
       category: "pallets",
       categoryName: "Logistics & Fleet",
-      image: "/gallery/22.jpeg",
+      image: "/image%20copy%203.png",
       badge: "Dedicated Fleet",
       description: "Heavy-duty articulated flatbed truck from the AWMPC transport fleet fully loaded with fresh certified timber pallets for rapid industrial delivery across Qatar.",
       link: "/solutions/awmpc-pallets",
