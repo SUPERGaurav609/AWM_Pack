@@ -345,9 +345,9 @@ export default function Header({ onOpenSearch, onOpenContact }: HeaderProps) {
             onClick={closeDropdown}
             className="flex items-center space-x-3 group py-1 shrink-0"
           >
-            <div className="relative w-[110px] sm:w-[130px] xl:w-[145px] aspect-[1499/529] transition-all">
+            <div className="relative w-[130px] sm:w-[155px] xl:w-[175px] aspect-[4897/1387] transition-all">
               <Image
-                src="/logo.jpeg"
+                src="/AWM%20PACKAGING%20LOGO%20REDESIGNED.png"
                 alt="AWMPACK - Al Waad Manufacturing Packaging Company"
                 fill
                 priority

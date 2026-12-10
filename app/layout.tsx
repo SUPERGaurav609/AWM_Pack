@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: "/logo.jpeg", type: "image/jpeg" },
+      { url: "/AWM%20PACKAGING%20LOGO%20REDESIGNED.png", type: "image/png" },
       { url: "/icon.png", type: "image/png" },
     ],
     apple: [
-      { url: "/logo.jpeg", type: "image/jpeg" },
+      { url: "/AWM%20PACKAGING%20LOGO%20REDESIGNED.png", type: "image/png" },
     ],
-    shortcut: ["/logo.jpeg"],
+    shortcut: ["/AWM%20PACKAGING%20LOGO%20REDESIGNED.png"],
   },
 };
 

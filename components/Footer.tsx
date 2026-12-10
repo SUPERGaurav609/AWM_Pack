@@ -19,7 +19,13 @@ import {
 } from "lucide-react";
 import { FadeIn } from "./motion/MotionComponents";
 
-const certificateLogos = [
+const certificateLogos: {
+  name: string;
+  standard: string;
+  src: string;
+  widthClass: string;
+  href?: string;
+}[] = [
   {
     name: "ISO 9001:2015",
     standard: "Quality Management System",
@@ -55,6 +61,13 @@ const certificateLogos = [
     standard: "Responsible Sustainable Forestry",
     src: "/certificates/FSC.png",
     widthClass: "w-9 sm:w-10 md:w-11",
+  },
+  {
+    name: "Qatar CSR 2023 Winner",
+    standard: "Best CSR in Environmental Sector",
+    src: "/Qatar%20CSR%202023%20Winner%20Logo.png",
+    widthClass: "w-14 sm:w-16 md:w-18",
+    href: "/awards",
   },
 ];
 
@@ -132,9 +145,9 @@ export default function Footer() {
               href="/"
               className="inline-block bg-white px-3 py-1.5 rounded-xl shadow-xs hover:shadow-md transition-all shrink-0"
             >
-              <div className="relative w-[125px] sm:w-[140px] xl:w-[155px] aspect-[1499/529] transition-all">
+              <div className="relative w-[145px] sm:w-[165px] xl:w-[185px] aspect-[4897/1387] transition-all">
                 <Image
-                  src="/logo.jpeg"
+                  src="/AWM%20PACKAGING%20LOGO%20REDESIGNED.png"
                   alt="AWMPACK - Al Waad Manufacturing Packaging Company"
                   fill
                   className="object-contain"
@@ -335,17 +348,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 6 Official Certificate Logos:
-              - Mobile (<640px): 3 columns x 2 rows (perfect symmetry, zero orphan logos)
-              - Tablet / Laptop / Desktop: Clean single row with lg:flex-nowrap (never breaks)
-          */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 lg:flex lg:items-center lg:justify-end gap-4 sm:gap-5 lg:gap-6 xl:gap-8 shrink-0 items-center justify-items-center">
-            {certificateLogos.map((cert) => (
-              <div
-                key={cert.name}
-                className="group relative flex flex-col items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-                title={`${cert.name} - ${cert.standard}`}
-              >
+          {/* 7 Official Certificate & Award Logos */}
+          <div className="flex flex-wrap justify-center sm:grid sm:grid-cols-7 lg:flex lg:items-center lg:justify-end gap-4 sm:gap-5 lg:gap-6 xl:gap-8 shrink-0 items-center justify-items-center">
+            {certificateLogos.map((cert) => {
+              const inner = (
                 <div className={`relative h-8 sm:h-9 md:h-10 ${cert.widthClass} transition-transform group-hover:scale-105 duration-200`}>
                   <Image
                     src={cert.src}
@@ -355,8 +361,27 @@ export default function Footer() {
                     sizes="(max-width: 768px) 80px, 120px"
                   />
                 </div>
-              </div>
-            ))}
+              );
+
+              return cert.href ? (
+                <Link
+                  key={cert.name}
+                  href={cert.href}
+                  className="group relative flex flex-col items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                  title={`${cert.name} - ${cert.standard}`}
+                >
+                  {inner}
+                </Link>
+              ) : (
+                <div
+                  key={cert.name}
+                  className="group relative flex flex-col items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                  title={`${cert.name} - ${cert.standard}`}
+                >
+                  {inner}
+                </div>
+              );
+            })}
           </div>
 
         </div>
